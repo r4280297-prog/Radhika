@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberSafe Tool</title>
+    <style>
+        body { font-family: Arial; background: #0f172a; color: white; text-align: center; padding: 40px; }
+        .box { background: #1e293b; padding: 30px; border-radius: 12px; width: 90%; max-width: 450px; margin: auto; }
+        input { padding: 12px; width: 85%; border-radius: 6px; border: none; margin: 10px 0; }
+        button { padding: 12px 25px; background: #22c55e; color: white; border: none; border-radius: 6px; margin-top: 10px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🔒 CyberSafe Tool</h1>
+        <p>Honeywell Future Skills Project by Radhika</p>
+        
+        <h3>1. Password Strength Checker</h3>
+        <input type="password" id="password" placeholder="Enter your password">
+        <br>
+        <button onclick="checkPassword()">Check Password</button>
+        <div id="result"></div>
+        
+        <hr style="margin: 25px 0; border-color: #334155;">
+        
+        <h3>2. Phishing URL Checker</h3>
+        <input type="text" id="url" placeholder="Enter URL like https://google.com">
+        <br>
+        <button onclick="checkURL()">Check URL</button>
+        <div id="urlResult"></div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            let pass = document.getElementById('password').value;
+            let result = document.getElementById('result');
+            if(pass.length < 6) { result.innerHTML = "❌ Weak Password"; result.style.color = "red"; }
+            else if(pass.length < 10) { result.innerHTML = "⚠️ Medium Password"; result.style.color = "orange"; }
+            else { result.innerHTML = "✅ Strong Password!"; result.style.color = "green"; }
+        }
+        function checkURL() {
+            let url = document.getElementById('url').value;
+            let result = document.getElementById('urlResult');
+            if(url.includes("https://")) { result.innerHTML = "✅ Safe URL"; result.style.color = "green"; }
+            else if(url.includes("http://")) { result.innerHTML = "⚠️ Unsafe URL"; result.style.color = "orange"; }
+            else { result.innerHTML = "❌ Invalid URL"; result.style.color = "red"; }
+        }
+    </script>
+</body>
+                           </html>
